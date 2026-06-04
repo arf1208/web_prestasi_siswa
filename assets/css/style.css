@@ -1,0 +1,308 @@
+/* --- RESET & STANDARD STYLES --- */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+body {
+    background-color: #f0f6fa;
+    color: #334155;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    overflow: auto;
+}
+
+/* --- ANIMASI LOADING SCREEN --- */
+#loading-screen {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: #ffffff;
+    z-index: 99999;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    transition: opacity 0.4s ease, visibility 0.4s;
+}
+
+.spinner {
+    width: 45px;
+    height: 45px;
+    border: 4px solid #e2e8f0;
+    border-top: 4px solid #0ea5e9;
+    border-radius: 50%;
+    animation: spin 0.8s linear infinite;
+}
+
+@keyframes spin {
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(360deg); }
+}
+
+.loading-text {
+    margin-top: 15px;
+    font-weight: 600;
+    color: #0284c7;
+    font-size: 14px;
+}
+
+/* --- STRUKTUR PANEL DASHBOARD FULL-WIDTH --- */
+.wrapper {
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    min-height: 100vh;
+}
+
+.main-wrapper {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    flex-grow: 1;
+}
+
+/* TOP NAVBAR */
+.top-navbar {
+    background-color: #ffffff;
+    height: 70px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0 30px;
+    border-bottom: 1px solid #e2f1f9;
+    position: sticky;
+    top: 0;
+    z-index: 90;
+}
+
+.navbar-brand-left {
+    font-size: 16px;
+    font-weight: 700;
+    color: #0369a1;
+}
+
+.navbar-right-controls {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+.user-profile-info {
+    font-weight: 600;
+    color: #0369a1;
+    background-color: #e0f2fe;
+    padding: 8px 18px;
+    border-radius: 20px;
+    font-size: 13px;
+}
+
+/* TOMBOL HAMBURGER PANEL MENU */
+.menu-toggle-btn {
+    background: #0ea5e9;
+    color: white;
+    border: none;
+    padding: 10px 16px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 14px;
+    font-weight: 600;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    transition: background 0.2s;
+}
+
+.menu-toggle-btn:hover {
+    background: #0284c7;
+}
+
+/* SIDEBAR DRAWER PANEL KANAN ATAS */
+.sidebar {
+    width: 280px;
+    background: linear-gradient(180deg, #0284c7 0%, #0369a1 100%);
+    color: #ffffff;
+    padding: 25px 0;
+    display: flex;
+    flex-direction: column;
+    position: fixed;
+    top: 0;
+    right: -280px;
+    height: 100vh;
+    box-shadow: -4px 0 15px rgba(15, 23, 42, 0.1);
+    z-index: 100;
+    transition: right 0.3s ease-in-out;
+}
+
+.sidebar.active {
+    right: 0;
+}
+
+.sidebar-close-area {
+    padding: 0 20px 15px 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.15);
+    margin-bottom: 20px;
+}
+
+.sidebar-menu {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    padding: 0 15px;
+}
+
+.sidebar-menu li a {
+    display: block;
+    padding: 12px 15px;
+    color: #e0f2fe;
+    text-decoration: none;
+    font-weight: 500;
+    border-radius: 8px;
+    transition: all 0.2s;
+    font-size: 14px;
+}
+
+.sidebar-menu li a:hover, .sidebar-menu li.active a {
+    background-color: rgba(255, 255, 255, 0.15);
+    color: #ffffff;
+    padding-left: 20px;
+}
+
+.sidebar-menu li.logout-item a {
+    color: #ffedd5;
+    background-color: rgba(239, 68, 68, 0.2);
+}
+
+.sidebar-menu li.logout-item a:hover {
+    background-color: #ef4444;
+    color: #ffffff;
+}
+
+/* OVERLAY GELAP BACKGROUND */
+.menu-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    background: rgba(15, 23, 42, 0.4);
+    z-index: 95;
+    display: none;
+}
+
+.menu-overlay.active {
+    display: block;
+}
+
+/* KONTEN UTAMA */
+.content-body {
+    padding: 30px;
+    flex-grow: 1;
+}
+
+/* TAMPILAN FORM KOREKSI UTAMA */
+.card-panel {
+    background: #ffffff;
+    padding: 30px;
+    border-radius: 12px;
+    border: 1px solid #e2f1f9;
+    box-shadow: 0 4px 12px rgba(2, 132, 199, 0.05);
+}
+
+.content-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 25px;
+    padding-bottom: 15px;
+    border-bottom: 1px solid #f0f6fa;
+}
+
+/* PERBAIKAN ELEMENT FORM KRUSIAL */
+.form-group { 
+    margin-bottom: 20px; 
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.form-group label { 
+    display: block; 
+    font-weight: 600; 
+    font-size: 14px; 
+    color: #334155; 
+}
+
+/* Memastikan elemen input teks dan angka muncul tegas */
+.form-group input[type="text"],
+.form-group input[type="number"] { 
+    width: 100%; 
+    padding: 12px; 
+    border: 1px solid #cbd5e1; 
+    border-radius: 8px; 
+    font-size: 14px; 
+    background-color: #f8fafc;
+    color: #334155;
+    outline: none;
+    transition: border-color 0.2s;
+}
+
+.form-group input[type="text"]:focus,
+.form-group input[type="number"]:focus {
+    border-color: #0ea5e9;
+    background-color: #ffffff;
+}
+
+/* GLOBAL FOOTER COPYRIGHT SYSTEM */
+.system-footer {
+    background-color: #ffffff;
+    padding: 20px;
+    text-align: center;
+    font-size: 12px;
+    color: #94a3b8;
+    border-top: 1px solid #e2f1f9;
+    margin-top: auto;
+}
+
+/* KELAS BUTTONS */
+.btn { padding: 10px 20px; border: none; border-radius: 6px; cursor: pointer; font-weight: 600; text-decoration: none; font-size: 13px; display: inline-flex; align-items: center; }
+.btn-primary { background-color: #0ea5e9; color: white; }
+.btn-primary:hover { background-color: #0284c7; }
+/* Pastikan body tidak terkunci */
+body {
+    overflow-y: auto !important; /* Paksa scroll vertikal */
+    overflow-x: hidden;
+    height: auto !important;
+}
+
+/* Pastikan overlay tidak menghalangi klik saat tidak aktif */
+.menu-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    background: rgba(15, 23, 42, 0.4);
+    z-index: 95;
+    display: none; 
+    pointer-events: none; /* KUNCI PERBAIKAN: Klik menembus jika tidak aktif */
+}
+
+.menu-overlay.active {
+    display: block;
+    pointer-events: auto; /* Aktifkan hanya saat sidebar muncul */
+}
+
+/* Pastikan loading screen tidak menutupi layar setelah selesai */
+#loading-screen {
+    transition: opacity 0.4s ease, visibility 0.4s;
+}
